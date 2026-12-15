@@ -5,10 +5,8 @@ import json
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import numpy as np
-import pandas as pd
-from fleet import HERE, CHANNELS, AE, TARGETS
-from evaluate import DIMS
+
+HERE = Path(__file__).resolve().parent
 
 
 def digest(path):
@@ -43,6 +41,11 @@ def verify(export=None, archive=None):
 
 
 def restore(labels_file, index, root, expected=9704):
+    import numpy as np
+    import pandas as pd
+    from fleet import CHANNELS, AE, TARGETS
+    from evaluate import DIMS
+
     df = pd.read_parquet(labels_file)
     if df.patch_id.isna().any() or len(df) != expected:
         raise ValueError(f'Expected {expected} labelled patch IDs')
