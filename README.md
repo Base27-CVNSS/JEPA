@@ -2,7 +2,13 @@
 
 [Sensor-specialized JEPA foundation models complement planetary-scale embeddings for agentic hydrologic reasoning](https://doi.org/10.1016/j.rsase.2026.102136), *Remote Sensing Applications: Society and Environment*, 43, 102136.
 
-**Trạng thái** — Đã kiểm thử mã trên CPU với dữ liệu giả lập. Chưa xác minh các kết quả định lượng trên 9.704 vị trí gốc. [fig2.csv](fig2.csv) chép 35 số từ Hình 2 để đối chiếu. Chương trình chỉ dùng giá trị công bố khi lập bảng chênh lệch.
+**HydroJEPA trong bài báo** — Đã kiểm thử quy trình trên CPU với dữ liệu giả lập. Chưa xác minh các kết quả định lượng trên 9.704 vị trí gốc. [fig2.csv](fig2.csv) chép 35 số từ Hình 2 để đối chiếu. Chương trình chỉ dùng giá trị công bố khi lập bảng chênh lệch.
+
+## Dữ liệu và mã nguồn Climate9704 v1.0
+
+[Danh mục và từ điển dữ liệu](data/climate9704) · [9.704 vị trí](data/climate9704/sites.csv) · [1.941 dự đoán](data/climate9704/predictions.csv) · [23 ước lượng mưa âm](data/climate9704/quality_flags.csv) · [Mã huấn luyện](climate9704/train.py)
+
+Từ thư mục gốc, chạy `python climate9704/sync.py` để đối chiếu các bảng với ZIP và dữ liệu trang demo. Chạy `node climate9704/test_demo.cjs` để tính lại 112 chỉ số. Dùng `python climate9704/sync.py --full` sau khi cài thư viện để kiểm tra thêm trọng số và dự đoán.
 
 ## Demo Climate9704
 

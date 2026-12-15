@@ -1,0 +1,7 @@
+*.csv text eol=lf
+*.js text eol=lf
+*.json text eol=lf
+*.zip binary
+data/climate9704/SHA256SUMS text eol=lf
+reference/** -text
+versions/v1.0.2/** -text

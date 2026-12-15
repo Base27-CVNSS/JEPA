@@ -6,6 +6,10 @@
 
 ## Sử dụng ngay
 
+[Tải gói dữ liệu và trọng số](../docs/Climate9704-v1.0.zip) · [Xem bảng và từ điển dữ liệu](../data/climate9704) · [Kiểm tra đồng bộ](sync.py)
+
+Từ thư mục climate9704, chạy `python sync.py` để đối chiếu ZIP, các bảng và demo. Sau khi cài thư viện có thể dùng `python sync.py --full` mà không cần tự giải nén.
+
 Từ thư mục climate9704 của kho mã, cài Python 3.12 và chạy các lệnh sau với đường dẫn thật của thư mục đã giải nén thay cho DATA. Lệnh verify chạy trên CPU, không cần mạng sau cài đặt.
 
 ```bash

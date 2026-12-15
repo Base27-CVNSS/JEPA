@@ -1,0 +1,345 @@
+{
+  "ppt_2022": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2022",
+    "sha256": "32ce7fe8bd80c57eb32ae83234a96e01872f184926fa6baf590ccaed956f9ac1",
+    "tif_sha256": "bf35a9968193e756bd3e253c2bb396fafdc5ef3d6328393dd546d29809f281c1"
+  },
+  "states": {
+    "url": "https://naturalearth.s3.amazonaws.com/10m_cultural/ne_10m_admin_1_states_provinces.zip",
+    "sha256": "efc59726337323058f9446210adc96673179cd344e053666ee3d28cb58ba2b05"
+  },
+  "lakes": {
+    "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_lakes.zip",
+    "sha256": "0803a06f9c3cb4671d89b68c48b142aad9366ba40f665245e12a913fbc61722a"
+  },
+  "tmean_2022": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/2022",
+    "sha256": "b920a3f735878230c4e53178329297532de5a0a565a4fe61e07f6c0684f8734d",
+    "tif_sha256": "e19f4970d1212555039bec38715067ffb23ab38c689c7d4bb0d8dd42cb6d3afd"
+  },
+  "tmin_2022": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/2022",
+    "sha256": "527d29e738d5a0d9319c358c2630531805e600dbfe09d94917a361733dddd213",
+    "tif_sha256": "3ce68bd9be1cc38a7a796fb089c06ca45b3d84d2feeed745e5f22e5675428da1"
+  },
+  "tmax_2022": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/2022",
+    "sha256": "d51b6c2d6fd45b85336509a436e2d0adf761dcb6042150c04f8f8c640bf4a592",
+    "tif_sha256": "ab3ee812d6f3af0bf97270a888a6dc52e9b01b741dd41024741ed6ea30adfa57"
+  },
+  "tdmean_2022": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/2022",
+    "sha256": "47d0716be6a03d25964df7f76aa2ddaf8e510add5e26dbfe2c3446bcd1d1c5cf",
+    "tif_sha256": "1604260316ed235f290f06c0c71587cdbbbb8d80a61a1807a3ff3f01c4c0c4ca"
+  },
+  "ppt_2023": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/2023",
+    "sha256": "2b8595a39293c556547e3633cbac825308841f7db6efc3a2c9ebf5598d86e4bd",
+    "tif_sha256": "9e8879ab71e39a34e5edb42847e2d8cdfd7207587cfd86411ccced402c7075ed"
+  },
+  "tmean_2023": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/2023",
+    "sha256": "448274f9e80a7f2203013d228078ad6b16a98f57552ea8f6b05a7fdd23356ec0",
+    "tif_sha256": "7b7aa51a12e27a8d5a85ba0ddf307382f96866ee6466e8098259e5a1b76e8458"
+  },
+  "ppt_202201": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202201",
+    "sha256": "e80609719a94d791d1011d17f2411e6d8cc866a04bde270aad7ac801f1cc63de",
+    "tif_sha256": "8f6f8bd838f538cbefa60be7c34d6f50f147878206e84d190268f3957b4771e8"
+  },
+  "tmean_202201": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202201",
+    "sha256": "2deab4185af8e1205a97fd273798ec8bb84216c2040c6489c198ce413bcbdefd",
+    "tif_sha256": "74eade878a846aff71795b1eabb320cd1d083e637caa2f43d2b9bea0ff524fb4"
+  },
+  "tmin_202201": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202201",
+    "sha256": "5c924e7282a5f16f2bf7ad2b36d649660ac264593dbbab82b1b535663d361d40",
+    "tif_sha256": "470d6cf85392f5b9217716b0de5fce1231f712028c82a5fd9afeb8e1e129478a"
+  },
+  "tmax_202201": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202201",
+    "sha256": "5d3f4f3ae826da04617f4b8513bc20dc46e6b7645f4adbe3487efaaef4cbf307",
+    "tif_sha256": "bca251a3c15ab0c7b0f296bdb1cb560007b5e265482f6061798a34aa2c75a34e"
+  },
+  "tdmean_202201": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202201",
+    "sha256": "6cab00eff6618fae92a6a554dfc032714172d81918a5d676c7e4c5905d2e3d4f",
+    "tif_sha256": "3db2ddd4ba221aaf12e91fbdc084413ae037b8479f73dc86b701f1a749df5927"
+  },
+  "ppt_202202": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202202",
+    "sha256": "3564f7ff8105b2f77c8d868c8882f52a158db1dd44322399a2655cb7e8131c88",
+    "tif_sha256": "60472ac4ff70036d76524b0b2819cf66230c1e10f89ff51a73f6eee0609d4da8"
+  },
+  "tmean_202202": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202202",
+    "sha256": "a8dee38d54c2a66faf5ef861a41f65a36dc49b35d470c5ac82f54b7e48b7e41c",
+    "tif_sha256": "06ae36ae7f8aa92543417aa2f25d6b66c33a0a092b90caf7a7bb9b192be80b7d"
+  },
+  "tmin_202202": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202202",
+    "sha256": "b55f85ee9e1cdf47af82830ae30d84da72c06de1a6e96be2b3eca7cfd049e0ef",
+    "tif_sha256": "e85695e6bfec89e2b71c33b017ba0c93bd740a03720648c19e43dcf8968db3db"
+  },
+  "tmax_202202": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202202",
+    "sha256": "7a456ed00c78aa4b9b73a07def06c1927c54767c06d16d1a20f88775d3768d12",
+    "tif_sha256": "80898dd40afee3f158f8a784a9297f6ab448429cf5cac79029c43165eedacc50"
+  },
+  "tdmean_202202": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202202",
+    "sha256": "4ea93ba16edbba33ff5159780d1c6b4f241e2853163f3578e7275074ad2d8875",
+    "tif_sha256": "b08a28e9ee6a40e09af5f8d5415e0d97073591e6cd56fbffcf97300b01f3d1b6"
+  },
+  "ppt_202203": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202203",
+    "sha256": "bd37665f49b9d7b8246f050c3c91a901ab774a21320ad05088db2caa3ba94e57",
+    "tif_sha256": "3dcdae94b639eed0a1c1b73a56d98207b8a97e1f231fdaa92b7c3330416b7aea"
+  },
+  "tmean_202203": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202203",
+    "sha256": "a79289b7538fbb65d04e7556e2585d9b92149397330ef914ea3dccfdffc6dfb5",
+    "tif_sha256": "a97d8987fe60cf010fa9d7e6af34112a5c5759d32b94b4bf97d3f369b523b4c8"
+  },
+  "tmin_202203": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202203",
+    "sha256": "23cd49679067b2c16271456be8cda128e2f4f54eb15cfec0971c3b109f58334d",
+    "tif_sha256": "da2a8a6919173b379849813e3f7360a6a616e5be91501ee8fa6ac6562854e630"
+  },
+  "tmax_202203": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202203",
+    "sha256": "a15ae59c5e44e31e5737ec70da1a77f8f24eb74dccb0cb8fcf21589d442ecada",
+    "tif_sha256": "67bb5c303aceb05147fa767a0915bec4c6452520ef32232bccca3614257bfe78"
+  },
+  "tdmean_202203": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202203",
+    "sha256": "de4ef58d60fd21cefdc032d9ce4bc3e10315a356519f4ddbd36f89fee915afa8",
+    "tif_sha256": "1f50df74bd0e6924d591ecad6d7017a3be67cf7c0cb1d39e5cde0c27cbe54f02"
+  },
+  "ppt_202204": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202204",
+    "sha256": "8e12524aabc6cf442025fffc980b51d20e9685453b4941780bf867b92b0cf06a",
+    "tif_sha256": "93684fc1f37544cc82b8831e62b1e254c551720380904860124f193f09026dc4"
+  },
+  "tmean_202204": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202204",
+    "sha256": "4f21a123f43577ee19b40745f04a771361fc176fd37d65f812bfa0decd817104",
+    "tif_sha256": "7e5b2e0567340f2d8ab0aa544a980a8aaae44c402b6e9915d50e860ef377c095"
+  },
+  "tmin_202204": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202204",
+    "sha256": "1a2dc6dd6aea0eb8ace7d5c807afc67012e7cddffeb579cf1596bf043735da04",
+    "tif_sha256": "f9fa7b033ff5e2e6bebd2f9f4b20b4ae2ff8c45738dd0ded40d50f4505ce5212"
+  },
+  "tmax_202204": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202204",
+    "sha256": "7f9f69ba42893534aba8f6575b862efc8f5ea9c2111ae796eff945494722d72f",
+    "tif_sha256": "6dbddc5a1d555391eb60ec9f9b987eaf43e183d0bc94263522c2d5a9dbf9bc5c"
+  },
+  "tdmean_202204": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202204",
+    "sha256": "f3f432dea0e69ee5ef6b85e5a5e125d91c00bad4c639fa3486ab3d4cc7f87b3d",
+    "tif_sha256": "ee51f90ebdd8bd6224471d9a4ad4c6f1a83c43fe30d1aded8963fcf2713dc054"
+  },
+  "ppt_202205": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202205",
+    "sha256": "8d844375f4e5959e3f0399d21f7716a77ba7b396f7f972a4245c52fae823f758",
+    "tif_sha256": "88eced69958870160bf646a91b44c1e249c7c54120fcfded3597eb745ad1e011"
+  },
+  "tmean_202205": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202205",
+    "sha256": "3389aadd795fa3b114056e283ac047a76821c9889884def7d2b3cf2b889094a0",
+    "tif_sha256": "4598c8df7ae98c920f63808693e9cabdc1a9547dce7bea0c35ad714e6adb2b53"
+  },
+  "tmin_202205": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202205",
+    "sha256": "427c52c55e4058f5d92ce5e4d2f19e343b409c01837bd6b00cc92eb03d4cecd1",
+    "tif_sha256": "ab2b8da6b55817e8e7ff707c90be3722403d86050372537a16692d73a57bf112"
+  },
+  "tmax_202205": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202205",
+    "sha256": "df55ea7b72a90bdbb03bfba281e17c970dd4290c60c3961879c32ce820dd11ba",
+    "tif_sha256": "88dcaebe83e00301e4b0e168d5aadcc77d770e58c224f72ca066f31355dcfbf3"
+  },
+  "tdmean_202205": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202205",
+    "sha256": "24a402e897c4af21e3513fd28ec5458d4b19f808a2102180eb9d225b2fe20e3c",
+    "tif_sha256": "fb6db038946479372df0318c00241dc0cb58a4a98363d41676e97c163843bf94"
+  },
+  "ppt_202206": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202206",
+    "sha256": "7fbdd9b67de8f46cac628688ca15a1fd8571356922ec299b38f55d46388175cb",
+    "tif_sha256": "d7e6cf02514495fa02d28b7226f057c38759a6f47c762220942e4d0dacc7c369"
+  },
+  "tmean_202206": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202206",
+    "sha256": "97164a0dd0f3f5d6a2b510a3b1c1fc1761fdee7d98deb7eb3117477aeffeae78",
+    "tif_sha256": "b3eacb1f2e149049d06297b035b132216b9cc12aa7738f09b439b304b1d0748d"
+  },
+  "tmin_202206": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202206",
+    "sha256": "c881c9afed2d789f15e0507ed2e0cafd239d5209e1d90b7c22161a3bfa727953",
+    "tif_sha256": "f9303285ba691e32e8417ffa104085c022af426aa52b6060a4a9b0c0848e81a7"
+  },
+  "tmax_202206": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202206",
+    "sha256": "b9989c03eff344f6260f6afbc88ee18b6942f6377a23c9dd8dbfc06114a70f23",
+    "tif_sha256": "80f6d15660f83b64a66a88ce78969642d410f4959dabdfc3ee61e03fe8097ddc"
+  },
+  "tdmean_202206": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202206",
+    "sha256": "e3fb9192d434a10def6506d5ed2ae915ade629eb967325f4098d35a351da4de1",
+    "tif_sha256": "8b33e0ab1c6a9f477c9bf21fea698a2333a978eaafd430a5b34dec8537ed9081"
+  },
+  "ppt_202207": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202207",
+    "sha256": "d766dfb59001603a90bea8b6839523544dd45602a092d121cc0fccfbd8cce51d",
+    "tif_sha256": "b3567169bfd1dc7d79bd789ea3beb032072ddef95d18ca892d57866c85e24109"
+  },
+  "tmean_202207": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202207",
+    "sha256": "5d869fadd7b41791018fa4f5bc06e11e1288c0e5fa906c8281f26ee95fd14e2c",
+    "tif_sha256": "d4d2617f3d8d5ca9010d9e873f8d4c083147a33174ff281185de6b8c771bd8d3"
+  },
+  "tmin_202207": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202207",
+    "sha256": "b5d40592802824840da50f5e0c8a5b0c77425411dad77c74924b9c78342e4bae",
+    "tif_sha256": "706fd1a8b33f37ccaf3d3276e9e7da785f3f34ca1e768113f2acd46f35fef0d4"
+  },
+  "tmax_202207": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202207",
+    "sha256": "8be0c5429986d62b68272541f6274bf86c4dfbbd00b2e897ac70eedba43532ec",
+    "tif_sha256": "84c0694f49b115e703688fa5020517455926ab4d8b9c80209c699a46378a694d"
+  },
+  "tdmean_202207": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202207",
+    "sha256": "6456e9cf9c8be910c1b518da9d4cbedc3711f4e8fccd248a420e6d7b405aaa31",
+    "tif_sha256": "d6d596b537ab8c3a84ab75d3e370df0f6d32b856d9b44f7cdab2ab7e5a4cb8f2"
+  },
+  "ppt_202208": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202208",
+    "sha256": "74b9d8560c86432d45ed279512204ed45ed48a43cdd9d23bb00a1338336aaf3e",
+    "tif_sha256": "d17e69ad14b7eb39852f4c4693dea104cf619bf7c23652dfd68fd9d3f7a06d5d"
+  },
+  "tmean_202208": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202208",
+    "sha256": "cb9dc46feeb2116a38302e901698273dd57387538b91aa07a99b63e972097816",
+    "tif_sha256": "32ca00f4440077dc22e0d85736da7401dc8e52175747b954e46516d5ea70b28a"
+  },
+  "tmin_202208": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202208",
+    "sha256": "8364bfb3180a701fa3b46e467760c0cffa90650382157339911129b9bd7aee3a",
+    "tif_sha256": "b8bbb9c2220a34381695c77159c850af16a3ba707019b065e0b1b635c554373c"
+  },
+  "tmax_202208": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202208",
+    "sha256": "07d02b449dbed5656c9c2856a79041e1424d86f22a931ea1732c7cc645df9d09",
+    "tif_sha256": "9777f5dc0534e92c8e6f24b1dc54a6a244a2325f4557ea6a959dd741ef3514cc"
+  },
+  "tdmean_202208": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202208",
+    "sha256": "ce989aaf24820f20aa9f64b7832e8e76c6034dc085cb9431eac6997cc44f531d",
+    "tif_sha256": "fabd34f62ea662a9ccd5ca60aff551fa08a55d9e14c81c844ffd9970104141ee"
+  },
+  "ppt_202209": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202209",
+    "sha256": "5fdd061fffd0298aafb49006a38773e6a27e4a46bf5086780cb866522e6b1e2c",
+    "tif_sha256": "ae057cc390d96db03ffeedc9d6f7348c812c2f677d4f7e41393d874df29be79b"
+  },
+  "tmean_202209": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202209",
+    "sha256": "c497181ed59e87b55bfc34ce6b6a559eb56c3674aeeaf2356c574a50267e928c",
+    "tif_sha256": "52095b85053a9b90366ead2ce6b7b0e545c90109a075096e3cfe73d77776be6b"
+  },
+  "tmin_202209": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202209",
+    "sha256": "0becedde3f01a7597aef909b63a5d2ed494cc8e3a8d6e8eed1a0320e0a2b2938",
+    "tif_sha256": "b8ae586b115a9643cb39abb1533eed96abdd2d9fcca8d6f9e9449ce6741b5834"
+  },
+  "tmax_202209": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202209",
+    "sha256": "aaf426e25cd1fbba4f3904e4a31deb6fa95d33d57d25cc7eedffe79585267dbc",
+    "tif_sha256": "ab21e8b0e087da26739c8bb4a41e8336f0ebcaea7b7274b568ec31c8ac6aff28"
+  },
+  "tdmean_202209": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202209",
+    "sha256": "e21b8f45d18df3970569e99a8ea0d2916595e2fca498b83215046f41fbfb1cc7",
+    "tif_sha256": "c96acade5cccd27f9978637ab672e258bd388e012581422f7d189e7faf2c6e55"
+  },
+  "ppt_202210": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202210",
+    "sha256": "fab9275570c61087f67a0911a3c9e2545ae152c87c496b22359994245254e369",
+    "tif_sha256": "ed69fa2d8ace07fa58f5ed3923b9e9a9a0a01bf97e79a14a451cff6975dc91d9"
+  },
+  "tmean_202210": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202210",
+    "sha256": "4c80a0ab726660899d7fa370a90c48ab3e6340c63cee5079d37c28c9f3978527",
+    "tif_sha256": "298d22e75702a3ed960ddda011dff4bd634401d20606235378538db8c8943e31"
+  },
+  "tmin_202210": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202210",
+    "sha256": "f8bbf3efdd7cfc80256626e37f63e74f6dae668cb428095794b291a9c10de9e7",
+    "tif_sha256": "29df24516ee603b67f6efb0e80497b665b2cce83042ad38cf0d5a3a675258f47"
+  },
+  "tmax_202210": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202210",
+    "sha256": "2870e558eec8197de09e65e69976e7db476bc53d03bf60ed7a24a0bf69bc2ba9",
+    "tif_sha256": "c234cd949a22b81d1f66738d724cf9f75814cf248a866d0d9f4e804d2dd8fecc"
+  },
+  "tdmean_202210": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202210",
+    "sha256": "03cbc42ec7d46f003ba0ab130d8b66e20ad0a0c16b3e813d1ac87477225647ce",
+    "tif_sha256": "7bc7f5dd216081b743ad319eb380bf3b4cf99a18c75e7a58dcc64887220e870a"
+  },
+  "ppt_202211": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202211",
+    "sha256": "1ced0cf98272caaec2b66279df90a81f5525a186ac7d42fb750cd673e3f56666",
+    "tif_sha256": "88e6fa519f42f11ef364b081c27d6e92d3de77688b9affd0ba0f77ecf49f2fcb"
+  },
+  "tmean_202211": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202211",
+    "sha256": "86cb4f3e827b7c241fc0cf29ab8b2529691fd073c4d218b9f90384bdffe75d61",
+    "tif_sha256": "7b34abac4736fa2a356683324ef8a765a2c7536a537f02621925a319025cf6c6"
+  },
+  "tmin_202211": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202211",
+    "sha256": "1f5334a79882c4e6e39d58017a0b7ef808a283ef963e72e218ac141f73708ed9",
+    "tif_sha256": "466b6c34abe384db124023d8ef1e1b1fc4bfa4b8af0bbb3633d3fddb64d57a19"
+  },
+  "tmax_202211": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202211",
+    "sha256": "682d98031601422b9def978ba3af7a35af609882c72f9102c949177a5893f767",
+    "tif_sha256": "3fa21fbbbfb2f7fd71f86086acdce531315cb157f179d9a6d94b385217266649"
+  },
+  "tdmean_202211": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202211",
+    "sha256": "20519f57296cc896bb98781ec7e658b2798767ee79cef80c288e37ea64f2a03d",
+    "tif_sha256": "65279c3b1f0269bd8735393e4571861751e26c3f8fed1543c77bdf56f6fa672f"
+  },
+  "ppt_202212": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/ppt/202212",
+    "sha256": "65a04fc791d4817931c32d569a5c6c55a09fb8bc52bb620f5ee3d7de9cb519d8",
+    "tif_sha256": "d9b4e4831ce3370244e0c8fd51b677018f2f9a013193d2aed4cd88c9df07c132"
+  },
+  "tmean_202212": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmean/202212",
+    "sha256": "0e95da378c8778734d32b1f59f9e41f096d74e8ea73d04b3c1fca510334d471b",
+    "tif_sha256": "b90b181217014d465fd8f9b6dc2580b3780d8c2c281cc311a8ee5d03a1c5fff5"
+  },
+  "tmin_202212": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmin/202212",
+    "sha256": "fd564469b0d7aeac4a865ea70c5729a68e178c293e0b5d86fe71161c19afeec0",
+    "tif_sha256": "7c3df4b9d3a8ba9e5e201d7a758000163f2f0c9b1b77455ae955ec1bcc726536"
+  },
+  "tmax_202212": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tmax/202212",
+    "sha256": "bf94e614222992e28c14dd865830b1be96b5faf585a2e53d1cd64320addad9b3",
+    "tif_sha256": "c25f208d53b1e21aac5d9b83a0f23bbb0b6eefe21fe90d1d9a4d02234de4244d"
+  },
+  "tdmean_202212": {
+    "url": "https://services.nacse.org/prism/data/get/us/4km/tdmean/202212",
+    "sha256": "4b7c5842a90e73366ac12688319f12f7cd97b2262d9a0547733caeb9077efd12",
+    "tif_sha256": "f68c91e2a76952f08feb4c42c5249405675c03bd090145fe753f8d1e4cfabddf"
+  }
+}
