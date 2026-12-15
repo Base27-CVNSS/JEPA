@@ -1,0 +1,8 @@
+variable,s2_optical,modis_lst,s1_sar,topo_soil,s2_phenology
+prism_ppt_mm,0.74,0.77,0.62,0.76,0.81
+aridity_proxy,0.73,0.74,0.56,0.74,0.81
+prism_tmean_c,0.60,0.97,0.23,0.73,0.81
+smap_sm,0.41,0.37,0.26,0.51,0.48
+elevation,0.66,0.46,0.35,0.97,0.76
+koppen,0.51,0.56,0.27,0.53,0.60
+nlcd_class,0.24,0.06,0.17,0.25,0.27
