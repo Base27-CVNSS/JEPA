@@ -1,0 +1,53 @@
+# Climate9704 • bộ chuẩn khí hậu độc lập v1.0
+
+**PRISM Group, Oregon State University, https://prism.oregonstate.edu, truy cập 15/12/2026.** [Điều kiện sử dụng](https://prism.oregonstate.edu/terms/). Ranh giới và hồ lấy từ Natural Earth 1:10m. Tệp sources.json của bộ dữ liệu chứa URL và SHA-256 của 69 nguồn, gồm 60 lưới tháng, 7 lưới năm và 2 lớp địa lý.
+
+Đây là thử nghiệm JEPA theo thời gian sử dụng lưới khí hậu, tách riêng khỏi thí nghiệm HydroJEPA trong bài Rahman (2026). Hai nghiên cứu cùng có 9.704 tâm và vector 64 chiều nhưng khác tọa độ, biến đầu vào, kiến trúc, chia tập và mục tiêu. Không dùng kết quả này để chứng nhận Hình 2–7 hoặc thay thế checkpoint Mini-JEPA vệ tinh. Giữ nguyên mã PC22 khi trích dẫn v1.0.
+
+## Sử dụng ngay
+
+Từ thư mục climate9704 của kho mã, cài Python 3.12 và chạy các lệnh sau với đường dẫn thật của thư mục đã giải nén thay cho DATA. Lệnh verify chạy trên CPU, không cần mạng sau cài đặt.
+
+```bash
+python -m pip install -r requirements.txt
+python verify.py DATA
+```
+
+Để chạy lại trong thư mục mới từ bảng đã đóng băng, dùng các lệnh sau. Chạy lệnh sample đầu tiên **chỉ khi muốn tải lại** dữ liệu nguồn vào CACHE và tạo NEW. Nếu dùng dữ liệu có sẵn, bỏ lệnh sample và thay NEW bằng thư mục khác đã sao chép sites.csv cùng monthly.csv.
+
+```bash
+python sample.py CACHE NEW
+python train.py NEW NEW/model --epochs 100
+python score.py NEW NEW/model NEW/results
+python gis.py NEW NEW/climate9704.gpkg
+python plot.py NEW CACHE/states.zip
+```
+
+Lệnh plot cần lớp bang trong CACHE. Có thể bỏ qua nếu chỉ dùng bảng số. Khi tải lại cần đối chiếu sources.json với bản v1.0 vì nguồn có thể được hiệu chỉnh. Không tự động thay thế bản v1.0 nếu giá trị nguồn thay đổi.
+
+## Phương pháp và giới hạn
+
+1. Lấy mẫu ngẫu nhiên seed 42, không hoàn lại từ các ô PRISM mưa năm 2022 hợp lệ. Chỉ nhận tâm nằm trong 48 bang liền kề và DC, loại tâm cắt các hồ do Natural Earth biểu diễn. Mẫu thực tế có 48 bang. Đây là mẫu đều theo ô kinh vĩ tuyến, không hiệu chỉnh diện tích. Không bảo đảm toàn bộ cửa sổ nằm trên đất liền. Tọa độ PRISM dùng NAD83 và phép lọc ranh giới xấp xỉ NAD83 với WGS84 ở quy mô lưới 2,5 phút cung.
+2. Chia 256 khối 2° bằng GroupKFold 5 phần. Fold 0 kiểm tra (1.941), fold 1 xác thực (1.941), còn lại huấn luyện (5.822). Không có khối dùng chung, các điểm hai bên ranh giới vẫn có thể gần nhau. Sáu vùng dùng quy tắc kinh vĩ độ của script 14 của tác giả, chỉ dùng để phân tích, không phải sáu vùng được giữ lại lần lượt.
+3. Mỗi tâm cung cấp 12 token tháng năm 2022 × 5 biến. Mưa qua log1p, chuẩn hóa theo tập huấn luyện. Bộ mã hóa hai lớp Transformer, 4 đầu chú ý, chiều 64, MLP 128. Mỗi lần hiển thị 7 tháng và dự đoán biểu diễn 5 tháng bị che qua một lớp dự đoán. Mô hình đích EMA xem đủ 12 tháng. Smooth L1 và phạt phương sai, hiệp phương sai kiểu VICReg. AdamW, 100 epoch, batch 64, LR đỉnh 0,00015, khởi động 5 epoch và giảm cosine. Ghi [nhật ký](history.csv). Chọn epoch có lỗi dự đoán ẩn thấp nhất trên tập xác thực với mặt nạ cố định.
+4. Lấy trung bình 12 vector. Huấn luyện hai hồi quy Ridge trên nhãn năm 2023 của tập huấn luyện, chọn alpha theo MSE xác thực. Không sử dụng tọa độ làm đặc trưng. [Đánh giá](metrics.csv) trên 1.941 tâm ở khối khác, so với dùng lại giá trị năm 2022. R² là mức giải thích biến thiên giữa các vị trí. Vì có dùng nhãn 2023 ở những vị trí khác để học và chọn tham số, đây là phép ước lượng không gian hồi cứu, không chứng minh dự báo trước một năm hoặc chất lượng tại Việt Nam.
+5. Hệ số R², MAE, RMSE và bias được tính cho toàn bộ tập kiểm tra và riêng từng vùng. Bias là trung bình dự đoán trừ quan sát. Luôn đối chiếu mốc dùng lại năm trước. Một số vùng có ít điểm và không nên diễn giải R² đơn lẻ.
+
+## Đọc trọng số
+
+Tệp NPZ chứa mảng số và tên đặc trưng. Mở với allow_pickle=False. Trong best.npz và last.npz, tiền tố encoder., ema., predictor. tương ứng bộ mã hóa, mạng đích và bộ dự đoán. mu và sd dùng cho dữ liệu tháng. Trong ridge.npz, mu và sd chuẩn hóa vector 64 chiều. Đây là trọng số phục vụ suy luận, không chứa trạng thái bộ tối ưu để tiếp tục chính xác giữa epoch.
+
+```python
+from pathlib import Path
+import numpy as np
+from train import encode
+
+root = Path("DATA")
+sites, h = encode(root, root / "model/best.npz")
+with np.load(root / "results/ridge.npz", allow_pickle=False) as p:
+    z = (h.astype(float) - p["mu"]) / np.maximum(p["sd"], 1e-8)
+    rain = z @ p["ppt_coef"] + p["ppt_intercept"]
+print(sites.patch_id.iloc[0], rain[0])
+```
+
+Khác biệt thư viện, kiến trúc CPU hoặc phép toán song song có thể làm kết quả huấn luyện mới khác ở phần thập phân. Dùng trọng số và bảng gốc đóng băng để tham chiếu. SHA-256 kiểm tra tệp, còn verify.py kiểm tra số học trong sai số dấu phẩy động.

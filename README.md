@@ -4,6 +4,10 @@
 
 **Trạng thái** — Đã kiểm thử mã trên CPU với dữ liệu giả lập. Chưa xác minh các kết quả định lượng trên 9.704 vị trí gốc. [fig2.csv](fig2.csv) chép 35 số từ Hình 2 để đối chiếu. Chương trình chỉ dùng giá trị công bố khi lập bảng chênh lệch.
 
+## Bộ chuẩn độc lập đã huấn luyện trên dữ liệu thật
+
+[Climate9704 v1.0](climate9704) gồm 9.704 ô PRISM, chuỗi 12 tháng năm 2022 và kiểm tra nhãn 2023 theo khối địa lý. [Kết quả theo 6 vùng](climate9704/metrics.csv) và [100 epoch](climate9704/history.csv) thuộc thí nghiệm khí hậu riêng. Các trọng số này không tương thích với năm mô hình ảnh vệ tinh của bài báo.
+
 ## Kiểm tra phiên bản và tái lập số liệu
 
 [Hướng dẫn đối chiếu 176 giá trị](REPRODUCTION.md) · [Sơ đồ Hình 6 do mã gốc tạo](benchmarks/fig6_agent_architecture.svg) · [SHA-256 hai lần chạy thử](benchmarks/synthetic_cpu.csv)
