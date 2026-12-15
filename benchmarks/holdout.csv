@@ -1,0 +1,8 @@
+variable,sensor,median_region,ae_median_region,positive_regions
+prism_ppt_mm,s2_phenology,0.10,0.30,4
+aridity_proxy,s2_phenology,0.41,0.35,5
+prism_tmean_c,modis_lst,0.86,0.38,5
+smap_sm,topo_soil,-0.01,0.04,3
+elevation,topo_soil,0.92,0.69,6
+koppen,s2_phenology,0.20,0.34,4
+nlcd_class,s2_phenology,0.22,0.53,5

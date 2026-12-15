@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1100" width="1500" height="1100" style="font-family: 'Inter', 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; background: white;">
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1A1A1A"/>
+  </marker>
+  <marker id="arrow-soft" viewBox="0 0 10 10" refX="9" refY="5"
+          markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#555555"/>
+  </marker>
+  <marker id="arrow-faint" viewBox="0 0 10 10" refX="9" refY="5"
+          markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#888888"/>
+  </marker>
+</defs>
+<text x="60" y="96" font-size="10" fill="#888888" font-weight="600" text-anchor="start" style="">STAGE 1</text>
+<text x="60" y="114" font-size="15" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Query</text>
+<text x="60" y="133" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">natural-language question + geographic context</text>
+<rect x="360.0" y="71.0" width="320" height="90" rx="5" ry="5" fill="#F8F7F4" stroke="#1A1A1A" stroke-width="1.4"/>
+<text x="378.0" y="93.0" font-size="10" fill="#888888" font-weight="600" text-anchor="start" style="">USER INPUT</text>
+<text x="378.0" y="115.0" font-size="14" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Question + lat/lon</text>
+<text x="378.0" y="135.0" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="">e.g. "Confirm irrigation at 43.4°N, 93.5°W</text>
+<text x="378.0" y="150.0" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="">under summer cloud cover"</text>
+<rect x="780.0" y="71.0" width="280" height="90" rx="5" ry="5" fill="white" stroke="#1A1A1A" stroke-width="1.4"/>
+<text x="798.0" y="93.0" font-size="10" fill="#888888" font-weight="600" text-anchor="start" style="">ENCODE</text>
+<text x="798.0" y="115.0" font-size="14" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Patch-context embedding</text>
+<text x="798.0" y="135.0" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="">64-d vector against patch corpus</text>
+<text x="798.0" y="150.0" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="">(used as FAISS query at Stage 3)</text>
+<line x1="684.0" y1="116" x2="776.0" y2="116" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="920" y1="165.0" x2="920" y2="210" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="60" y="286" font-size="10" fill="#888888" font-weight="600" text-anchor="start" style="">STAGE 2</text>
+<text x="60" y="304" font-size="15" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Route</text>
+<text x="60" y="323" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">Router LLM consults Mini-JEPA meta-summaries and emits a tool plan</text>
+<rect x="760.0" y="255.0" width="320" height="130" rx="6" ry="6" fill="white" stroke="#1A1A1A" stroke-width="1.8"/>
+<text x="920" y="279.0" font-size="10" fill="#888888" font-weight="600" text-anchor="middle" style="">ROUTER</text>
+<text x="920" y="303.0" font-size="15" fill="#1A1A1A" font-weight="600" text-anchor="middle" style="">Claude LLM</text>
+<text x="920" y="325.0" font-size="11" fill="#555555" font-weight="400" text-anchor="middle" style="">Reads meta-summaries,</text>
+<text x="920" y="340.0" font-size="11" fill="#555555" font-weight="400" text-anchor="middle" style="">reasons about which sensor</text>
+<text x="920" y="355.0" font-size="11" fill="#555555" font-weight="400" text-anchor="middle" style="">physics fits the query,</text>
+<text x="920" y="370.0" font-size="11" fill="#555555" font-weight="400" text-anchor="middle" style="">emits tool-call plan.</text>
+<rect x="180.0" y="220.0" width="320" height="200" rx="5" ry="5" fill="#F1EEE8" stroke="#888888" stroke-width="1.0"/>
+<text x="340" y="244.0" font-size="10" fill="#888888" font-weight="600" text-anchor="middle" style="">META-SUMMARIES</text>
+<text x="340" y="266.0" font-size="12.5" fill="#1A1A1A" font-weight="600" text-anchor="middle" style="">Per-Mini-JEPA reference cards</text>
+<rect x="194.0" y="292.0" width="6" height="6" rx="0" ry="0" fill="#1A1A1A" stroke="none" stroke-width="1.0"/>
+<text x="208.0" y="298.0" font-size="11" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Dimension dictionary</text>
+<text x="208.0" y="313.0" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">which dims encode what env variable</text>
+<rect x="194.0" y="322.0" width="6" height="6" rx="0" ry="0" fill="#1A1A1A" stroke="none" stroke-width="1.0"/>
+<text x="208.0" y="328.0" font-size="11" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Geometric profile</text>
+<text x="208.0" y="343.0" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">global PR, intrinsic dim, local PR</text>
+<rect x="194.0" y="352.0" width="6" height="6" rx="0" ry="0" fill="#1A1A1A" stroke="none" stroke-width="1.0"/>
+<text x="208.0" y="358.0" font-size="11" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Sensor physics summary</text>
+<text x="208.0" y="373.0" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">what the model can and cannot see</text>
+<rect x="194.0" y="382.0" width="6" height="6" rx="0" ry="0" fill="#1A1A1A" stroke="none" stroke-width="1.0"/>
+<text x="208.0" y="388.0" font-size="11" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Standalone R² table</text>
+<text x="208.0" y="403.0" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">per env-variable predictive skill</text>
+<line x1="504.0" y1="320" x2="756.0" y2="320" stroke="#555555" stroke-width="1.6" marker-end="url(#arrow-soft)"/>
+<rect x="1050.0" y="220.0" width="380" height="200" rx="5" ry="5" fill="#F4F1EC" stroke="#888888" stroke-width="1.0"/>
+<text x="1240" y="244.0" font-size="10" fill="#888888" font-weight="600" text-anchor="middle" style="">TOOL-CALL PLAN</text>
+<text x="1240" y="266.0" font-size="12.5" fill="#1A1A1A" font-weight="600" text-anchor="middle" style="">Structured agentic output</text>
+<text x="1074.0" y="294.0" font-size="11.5" fill="#1A1A1A" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', Consolas, monospace" style="">retrieve_s1_sar(q, k=5)</text>
+<text x="1074.0" y="316.0" font-size="11.5" fill="#1A1A1A" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', Consolas, monospace" style="">retrieve_s2_phenology(q, k=5)</text>
+<text x="1074.0" y="338.0" font-size="11.5" fill="#1A1A1A" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', Consolas, monospace" style="">retrieve_modis_lst(q, k=5)</text>
+<text x="1074.0" y="360.0" font-size="11.5" fill="#1A1A1A" font-weight="500" text-anchor="start" font-family="'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', Consolas, monospace" style="">retrieve_alphaearth(q, k=5)</text>
+<text x="1074.0" y="386.0" font-size="10" fill="#888888" font-weight="400" text-anchor="start" style="font-style: italic;">↳ executes in parallel against FAISS</text>
+<line x1="1084.0" y1="320" x2="1046.0" y2="320" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1240" y1="424.0" x2="1240" y2="510" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="60" y="616" font-size="10" fill="#888888" font-weight="600" text-anchor="start" style="">STAGE 3</text>
+<text x="60" y="634" font-size="15" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Retrieve</text>
+<text x="60" y="653" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">FAISS k-NN against per-modality embedding indexes; AlphaEarth always runs in parallel</text>
+<rect x="220" y="710" width="165" height="110" rx="5" ry="5" fill="white" stroke="#CCCCCC" stroke-width="1.0"/>
+<rect x="220" y="710" width="4" height="110" rx="0" ry="0" fill="#1F77B4" stroke="none" stroke-width="1.0"/>
+<text x="234" y="732" font-size="11" fill="#1F77B4" font-weight="600" text-anchor="start" style="">S2-Optical</text>
+<text x="234" y="752" font-size="9.5" fill="#888888" font-weight="600" text-anchor="start" style="">FAISS index</text>
+<text x="234" y="772" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">9,704 patches</text>
+<text x="234" y="788" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">64-d vectors</text>
+<text x="234" y="805" font-size="9.5" fill="#888888" font-weight="400" text-anchor="start" style="font-style: italic;">k-NN retrieval</text>
+<rect x="401" y="710" width="165" height="110" rx="5" ry="5" fill="white" stroke="#CCCCCC" stroke-width="1.0"/>
+<rect x="401" y="710" width="4" height="110" rx="0" ry="0" fill="#D62728" stroke="none" stroke-width="1.0"/>
+<text x="415" y="732" font-size="11" fill="#D62728" font-weight="600" text-anchor="start" style="">MODIS-Thermal</text>
+<text x="415" y="752" font-size="9.5" fill="#888888" font-weight="600" text-anchor="start" style="">FAISS index</text>
+<text x="415" y="772" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">9,704 patches</text>
+<text x="415" y="788" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">64-d vectors</text>
+<text x="415" y="805" font-size="9.5" fill="#888888" font-weight="400" text-anchor="start" style="font-style: italic;">k-NN retrieval</text>
+<rect x="582" y="710" width="165" height="110" rx="5" ry="5" fill="white" stroke="#CCCCCC" stroke-width="1.0"/>
+<rect x="582" y="710" width="4" height="110" rx="0" ry="0" fill="#9467BD" stroke="none" stroke-width="1.0"/>
+<text x="596" y="732" font-size="11" fill="#9467BD" font-weight="600" text-anchor="start" style="">S1-SAR</text>
+<text x="596" y="752" font-size="9.5" fill="#888888" font-weight="600" text-anchor="start" style="">FAISS index</text>
+<text x="596" y="772" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">9,704 patches</text>
+<text x="596" y="788" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">64-d vectors</text>
+<text x="596" y="805" font-size="9.5" fill="#888888" font-weight="400" text-anchor="start" style="font-style: italic;">k-NN retrieval</text>
+<rect x="763" y="710" width="165" height="110" rx="5" ry="5" fill="white" stroke="#CCCCCC" stroke-width="1.0"/>
+<rect x="763" y="710" width="4" height="110" rx="0" ry="0" fill="#8C564B" stroke="none" stroke-width="1.0"/>
+<text x="777" y="732" font-size="11" fill="#8C564B" font-weight="600" text-anchor="start" style="">Topo-Soil</text>
+<text x="777" y="752" font-size="9.5" fill="#888888" font-weight="600" text-anchor="start" style="">FAISS index</text>
+<text x="777" y="772" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">9,704 patches</text>
+<text x="777" y="788" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">64-d vectors</text>
+<text x="777" y="805" font-size="9.5" fill="#888888" font-weight="400" text-anchor="start" style="font-style: italic;">k-NN retrieval</text>
+<rect x="944" y="710" width="165" height="110" rx="5" ry="5" fill="white" stroke="#CCCCCC" stroke-width="1.0"/>
+<rect x="944" y="710" width="4" height="110" rx="0" ry="0" fill="#2CA02C" stroke="none" stroke-width="1.0"/>
+<text x="958" y="732" font-size="11" fill="#2CA02C" font-weight="600" text-anchor="start" style="">S2-Phenology</text>
+<text x="958" y="752" font-size="9.5" fill="#888888" font-weight="600" text-anchor="start" style="">FAISS index</text>
+<text x="958" y="772" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">9,704 patches</text>
+<text x="958" y="788" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">64-d vectors</text>
+<text x="958" y="805" font-size="9.5" fill="#888888" font-weight="400" text-anchor="start" style="font-style: italic;">k-NN retrieval</text>
+<rect x="1189" y="710" width="165" height="110" rx="5" ry="5" fill="white" stroke="#555555" stroke-width="1.2"/>
+<rect x="1189" y="710" width="4" height="110" rx="0" ry="0" fill="#555555" stroke="none" stroke-width="1.0"/>
+<text x="1203" y="732" font-size="11" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">AlphaEarth</text>
+<text x="1203" y="752" font-size="9.5" fill="#888888" font-weight="600" text-anchor="start" style="">FAISS index</text>
+<text x="1203" y="772" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">9,704 patches</text>
+<text x="1203" y="788" font-size="10" fill="#555555" font-weight="400" text-anchor="start" style="">64-d vectors</text>
+<text x="1203" y="805" font-size="9.5" fill="#888888" font-weight="500" text-anchor="start" style="font-style: italic;">always retrieved</text>
+<line x1="1240" y1="510" x2="1240" y2="680" stroke="#1A1A1A" stroke-width="1.6"/>
+<line x1="302.5" y1="680" x2="1271.5" y2="680" stroke="#1A1A1A" stroke-width="1.6"/>
+<line x1="302.5" y1="680" x2="302.5" y2="706" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="483.5" y1="680" x2="483.5" y2="706" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="664.5" y1="680" x2="664.5" y2="706" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="845.5" y1="680" x2="845.5" y2="706" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1026.5" y1="680" x2="1026.5" y2="706" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1271.5" y1="680" x2="1271.5" y2="706" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="60" y="866" font-size="10" fill="#888888" font-weight="600" text-anchor="start" style="">STAGE 4</text>
+<text x="60" y="884" font-size="15" fill="#1A1A1A" font-weight="600" text-anchor="start" style="">Synthesize</text>
+<text x="60" y="903" font-size="10.5" fill="#555555" font-weight="400" text-anchor="start" style="font-style: italic;">Synthesis LLM receives retrieved patches with modality provenance, produces answer</text>
+<line x1="302.5" y1="824" x2="302.5" y2="840" stroke="#555555" stroke-width="1.6"/>
+<line x1="483.5" y1="824" x2="483.5" y2="840" stroke="#555555" stroke-width="1.6"/>
+<line x1="664.5" y1="824" x2="664.5" y2="840" stroke="#555555" stroke-width="1.6"/>
+<line x1="845.5" y1="824" x2="845.5" y2="840" stroke="#555555" stroke-width="1.6"/>
+<line x1="1026.5" y1="824" x2="1026.5" y2="840" stroke="#555555" stroke-width="1.6"/>
+<line x1="1271.5" y1="824" x2="1271.5" y2="840" stroke="#555555" stroke-width="1.6"/>
+<line x1="302.5" y1="840" x2="1271.5" y2="840" stroke="#555555" stroke-width="1.6"/>
+<rect x="730.0" y="885.0" width="380" height="110" rx="6" ry="6" fill="white" stroke="#1A1A1A" stroke-width="1.8"/>
+<text x="920" y="909.0" font-size="10" fill="#888888" font-weight="600" text-anchor="middle" style="">SYNTHESIS</text>
+<text x="920" y="933.0" font-size="15" fill="#1A1A1A" font-weight="600" text-anchor="middle" style="">Claude LLM</text>
+<text x="920" y="955.0" font-size="11" fill="#555555" font-weight="400" text-anchor="middle" style="">Receives retrieved patches with</text>
+<text x="920" y="970.0" font-size="11" fill="#555555" font-weight="400" text-anchor="middle" style="">modality provenance tags +</text>
+<text x="920" y="985.0" font-size="11" fill="#555555" font-weight="400" text-anchor="middle" style="">env-variable metadata</text>
+<line x1="920" y1="840" x2="920" y2="881.0" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="830.0" y="1020.0" width="180" height="40" rx="20" ry="20" fill="#F8F7F4" stroke="#CCCCCC" stroke-width="1.0"/>
+<text x="920" y="1045" font-size="14" fill="#1A1A1A" font-weight="600" text-anchor="middle" style="">Answer</text>
+<line x1="920" y1="999.0" x2="920" y2="1016.0" stroke="#1A1A1A" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

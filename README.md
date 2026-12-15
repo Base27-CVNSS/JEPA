@@ -4,6 +4,12 @@
 
 **Trạng thái** — Đã kiểm thử mã trên CPU với dữ liệu giả lập. Chưa xác minh các kết quả định lượng trên 9.704 vị trí gốc. [fig2.csv](fig2.csv) chép 35 số từ Hình 2 để đối chiếu. Chương trình chỉ dùng giá trị công bố khi lập bảng chênh lệch.
 
+## Kiểm tra phiên bản và tái lập số liệu
+
+[Hướng dẫn đối chiếu 176 giá trị](REPRODUCTION.md) · [Sơ đồ Hình 6 do mã gốc tạo](benchmarks/fig6_agent_architecture.svg) · [SHA-256 hai lần chạy thử](benchmarks/synthetic_cpu.csv)
+
+Đã kiểm tra đủ **30/30 tệp v1.0.2** và **34/34 tệp v1.0.3**. Sau khi cài thư viện, chạy `python restore.py` để xác minh mã nguồn và `python repeat.py` để so sánh hai lần chạy CPU. Dùng `python audit.py runs/conus` sau đánh giá để tạo bảng đối chiếu. Giá trị thiếu được đánh dấu riêng.
+
 ## Chạy nhanh ngoại tuyến
 
 Dùng Python 3.12, Git và môi trường ảo. Sau khi cài gói, các lệnh kiểm thử không cần tài khoản Google, GPU hoặc khóa LLM.
@@ -80,7 +86,7 @@ Theo script 11, measured là trung bình R² KFold 5 phần, RF 200 cây, sâu t
 
 `python experiment.py runs/conus` tạo 6 chỉ mục FAISS L2, thẻ mô hình và 90 câu trong index. Bộ câu hỏi theo mã tác giả, chỉnh số lượng thành 30/20/20/20 như bài. Truy xuất 5 điểm gần nhất, loại chính điểm hỏi. Để phân tích CSV đủ 540 điểm chấm có cùng cột như mẫu, dùng `python experiment.py --scores scores.csv`.
 
-Tùy chọn `python experiment.py runs/conus --online` gửi câu hỏi, tọa độ, dữ liệu láng giềng và câu trả lời tới dịch vụ đã cấu hình, có thể phát sinh chi phí cho 990 yêu cầu. Chỉ bật khi có quyền. Đặt biến môi trường LLM_URL là URL đầy đủ của endpoint chat completions tương thích OpenAI, LLM_KEY là khóa bí mật, SYSTEM_MODEL là mô hình định tuyến và tổng hợp, JUDGE_1 và JUDGE_2 là hai mô hình chấm khác nhau. Không lưu khóa vào Git. Bài dùng Claude Sonnet 4.6 hoặc Opus 4.7, Haiku 4.5 và GPT-OSS-120B. Mã ghi scores.csv và effects.csv tại thư mục thí nghiệm. Do thiếu prompt và trọng số gốc, bản dựng dùng năm tiêu chí đồng trọng số, t-test ghép cặp và bootstrap Cohen d. Không đồng nhất kết quả với mức +0,025 của bài.
+Tùy chọn `python experiment.py runs/conus --online` gửi câu hỏi, tọa độ, dữ liệu láng giềng và câu trả lời tới dịch vụ đã cấu hình, có thể phát sinh chi phí cho 990 yêu cầu. Chỉ bật khi có quyền. Đặt biến môi trường LLM_URL là URL đầy đủ của endpoint chat completions tương thích OpenAI, LLM_KEY là khóa bí mật, SYSTEM_MODEL là mô hình định tuyến và tổng hợp, JUDGE_1 và JUDGE_2 là hai mô hình chấm khác nhau. Không lưu khóa vào Git. Bài dùng Claude Sonnet 4.6 hoặc Opus 4.7, Haiku 4.5 và GPT-OSS-120B. Mã ghi scores.csv và effects.csv tại thư mục thí nghiệm. Do thiếu prompt và trọng số gốc, bản dựng dùng năm tiêu chí đồng trọng số, kiểm định Wilcoxon ghép cặp hai phía theo mã tác giả và bootstrap Cohen d. Không đồng nhất kết quả với mức +0,025 của bài.
 
 ## Nguồn và giới hạn
 

@@ -1,0 +1,11 @@
+a,b,d
+s2_optical,modis_lst,3.7
+s2_optical,s1_sar,-0.4
+s2_optical,topo_soil,0.9
+s2_optical,s2_phenology,0.1
+modis_lst,s1_sar,-3.3
+modis_lst,topo_soil,-6.1
+modis_lst,s2_phenology,-5.1
+s1_sar,topo_soil,1.1
+s1_sar,s2_phenology,0.5
+topo_soil,s2_phenology,-1.0

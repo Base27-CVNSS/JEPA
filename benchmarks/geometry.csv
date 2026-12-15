@@ -1,0 +1,6 @@
+sensor,global_pr,intrinsic,local_pr
+s2_optical,11.2,7.6,5.4
+modis_lst,20.2,2.3,2.1
+s1_sar,8.9,9.0,5.9
+topo_soil,11.9,5.5,4.6
+s2_phenology,13.9,6.4,5.3

@@ -7,7 +7,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import requests
-from scipy.stats import ttest_1samp
+from reference.agent.minijepa_eval_diagnostics import wilcoxon_paired, cohens_d_paired
 from fleet import CHANNELS, TARGETS, AE, labels, HERE
 from evaluate import aligned
 from reference.agent import minijepa_query_sets as queries
@@ -22,8 +22,24 @@ SIGNALS = dict(s2_optical='annual optical reflectance, cloud limited',
                alphaearth='annual generalist, no event timing')
 
 
+def read_scores(path):
+    if path.suffix == '.jsonl':
+        df = pd.read_json(path, lines=True, convert_dates=False)
+    else:
+        df = pd.read_csv(path, dtype={'qid': str})
+    if 'weighted_score' not in df:
+        df = df.rename(columns={'weighted': 'weighted_score'})
+    return df
+
+
 def summarize(df, full=True):
     key = ['qid', 'category', 'judge_model']
+    if df[key+['condition']].isna().any().any() or (full and (
+            set(df.condition) != set(CONDITIONS)
+            or df.groupby('qid').category.nunique().max() != 1
+            or not df.groupby(['qid','condition']).judge_model.nunique().eq(2).all()
+            or ('system_model' in df and df.system_model.nunique() != 1))):
+        raise ValueError('Incomplete or mixed experiment')
     if df.duplicated(key+['condition']).any() or not df.weighted_score.between(1, 5).all():
         raise ValueError('Duplicate or invalid scores')
     wide = df.pivot(index=key, columns='condition', values='weighted_score')
@@ -39,13 +55,14 @@ def summarize(df, full=True):
             delta = (group[method]-group.ae_only).to_numpy().round(10)
             row = dict(category=cat, method=method, n=len(delta), mean_delta=delta.mean(),
                        wins=sum(delta>0), losses=sum(delta<0), ties=sum(delta==0))
-            if len(delta)>1 and delta.std(ddof=1)>0:
+            a, b = group[method].to_numpy(), group.ae_only.to_numpy()
+            row.update(p=wilcoxon_paired(a,b)['p'], d=cohens_d_paired(a,b)['d'])
+            if len(delta)>=3 and delta.std(ddof=1)>0:
                 boot = rng.choice(delta, (10000, len(delta)))
                 std = boot.std(axis=1, ddof=1)
                 mask = std>1e-10
                 low, high = np.percentile(boot.mean(1)[mask]/std[mask], [2.5,97.5])
-                row.update(d=delta.mean()/delta.std(ddof=1), low=low, high=high,
-                           p=ttest_1samp(delta, 0).pvalue)
+                row.update(low=low, high=high)
             rows.append(row)
     return pd.DataFrame(rows)
 
@@ -148,7 +165,7 @@ if __name__ == '__main__':
     p.add_argument('--scores', type=Path)
     args = p.parse_args()
     if args.scores:
-        print(summarize(pd.read_csv(args.scores)).to_string(index=False))
+        print(summarize(read_scores(args.scores)).to_string(index=False))
     elif args.root:
         run(args.root, args.online)
     else:

@@ -84,6 +84,8 @@ def heatmap(scores, out):
 
 @threadpool_limits.wrap(limits=1, user_api='blas')
 def evaluate(root, trees=200, importance=False, probes=2000, draws=10000):
+    stats.RNG = np.random.default_rng(20260603)
+    gain.RNG = np.random.default_rng(20260603)
     df = labels(root)
     out = root / 'results'
     out.mkdir(exist_ok=True)
@@ -102,6 +104,7 @@ def evaluate(root, trees=200, importance=False, probes=2000, draws=10000):
             ci_low=lo, ci_high=hi, probes=len(p), n80=p.local_n80.mean(),
             intrinsic=np.nanmean(geo.intrinsic_dim_lb(x, 20))))
         np.savetxt(out / f'{name}_cca.csv', cca(x, ae), header='correlation', comments='')
+        fold_rows = []
         for var in TARGETS.index:
             ok = np.isfinite(df[var].to_numpy(float))
             d = df.loc[ok]
@@ -118,6 +121,9 @@ def evaluate(root, trees=200, importance=False, probes=2000, draws=10000):
             single = score(h, y, cv, trees)[0]
             joint = score(np.column_stack([a, h]), y, cv, trees)[0]
             held = score(h, y, holdout, trees)[0]
+            for k in range(len(cv)):
+                fold_rows.append(dict(variable=var, fold=k, r2_ae=base[k],
+                    r2_hj=single[k], r2_joint=joint[k], skill=skill[k], blocked=block[k]))
             avg, low, high, _ = gain.paired_bootstrap_gain(joint, base, single, draws)
             rho, pv = spearmanr(h, y, axis=0)
             pd.DataFrame(dict(dim=DIMS, rho=rho[:-1,-1], p=pv[:-1,-1],
@@ -128,11 +134,12 @@ def evaluate(root, trees=200, importance=False, probes=2000, draws=10000):
                 ae=base.mean(), specialist=single.mean(), joint=joint.mean(),
                 gain=joint.mean()-max(base.mean(), single.mean()),
                 paired_gain=avg, paired_low=low, paired_high=high,
-                median_region=np.median(held), ae_median_region=np.median(base_reg)))
+                positive_regions=int((held>0).sum()), median_region=np.median(held), ae_median_region=np.median(base_reg)))
             for i, (tr, te) in enumerate(holdout):
                 details.append(dict(sensor=name, variable=var, region=reg[te[0]],
                     n=len(te), specialist=held[i], ae=base_reg[i]))
             pd.DataFrame(summary).to_csv(out / 'comparison.csv', index=False)
+        pd.DataFrame(fold_rows).to_csv(out / f'{name}__joint_gain_folds.csv', index=False)
     for i, j in combinations(local, 2):
         a, b = local[i], local[j]
         pairs.append(dict(a=i, b=j, d=stats.cohens_d_unpaired(a, b),
