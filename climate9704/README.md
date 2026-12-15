@@ -51,3 +51,23 @@ print(sites.patch_id.iloc[0], rain[0])
 ```
 
 Khác biệt thư viện, kiến trúc CPU hoặc phép toán song song có thể làm kết quả huấn luyện mới khác ở phần thập phân. Dùng trọng số và bảng gốc đóng băng để tham chiếu. SHA-256 kiểm tra tệp, còn verify.py kiểm tra số học trong sai số dấu phẩy động.
+
+## Demo và kiểm tra chéo
+
+Bản ngoại tuyến trong [docs](../docs) và [bản trực tuyến riêng tư](https://climate9704-base27.creamyjuice4.chatgpt.site) dùng cùng 1.941 điểm kiểm tra. Trình duyệt tính 4 chỉ số × 2 biến × 2 phương pháp × 7 phạm vi, gồm 6 vùng và toàn bộ tập kiểm tra. Mức sai lệch tuyệt đối cho phép là 10⁻⁸. Đây là 112 chỉ số của Climate9704, tách biệt với 176 mốc trích từ bài báo.
+
+| Biến | R² JEPA + Ridge | R² dùng lại 2022 | MAE JEPA + Ridge |
+|---|---:|---:|---:|
+| Tổng mưa | 0,8863 | 0,7619 | 113,30 mm |
+| Nhiệt độ | 0,9915 | 0,9537 | 0,345 °C |
+
+Riêng Đông Bắc (93 điểm), R² cho mưa là −0,1735, kém hơn mốc −0,1270. Hồi quy tuyến tính không giới hạn dấu tạo ra 23 giá trị mưa âm trên toàn bộ tập kiểm tra, nhỏ nhất −198,14 mm. Đây là lỗi mô hình, không phải quan sát vật lý. Giữ nguyên các giá trị đó trong CSV, bản đồ và đánh giá để tránh thay đổi tiêu chí sau khi xem tập kiểm tra. Nên thử mô hình đầu ra không âm trên một năm kiểm tra độc lập.
+
+Để tạo lại dữ liệu trang từ thư mục climate9704, dùng lớp states.zip do sample.py tải vào CACHE và gói đã phát hành. Lệnh thứ hai chạy kiểm tra số học bằng Node.js, không cần thư viện ngoài.
+
+```bash
+python build_demo.py ../docs/Climate9704-v1.0.zip CACHE/states.zip
+node test_demo.cjs
+```
+
+build_demo.py kiểm tra SHA-256 của gói và lớp bang, so sánh history.csv và metrics.csv với nội dung ZIP, ghép đúng patch_id và kiểm tra các giá trị quan sát. Khi thay bộ dữ liệu cần phát hành phiên bản mới và cập nhật mã băm, bảng tham chiếu và phần diễn giải đồng thời.

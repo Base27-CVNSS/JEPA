@@ -4,6 +4,12 @@
 
 **Trạng thái** — Đã kiểm thử mã trên CPU với dữ liệu giả lập. Chưa xác minh các kết quả định lượng trên 9.704 vị trí gốc. [fig2.csv](fig2.csv) chép 35 số từ Hình 2 để đối chiếu. Chương trình chỉ dùng giá trị công bố khi lập bảng chênh lệch.
 
+## Demo Climate9704
+
+[Mở bản trực tuyến dành cho chủ sở hữu](https://climate9704-base27.creamyjuice4.chatgpt.site) · [Tải toàn bộ mã và demo](https://github.com/Base27-CVNSS/JEPA/archive/refs/heads/main.zip) · [Tải dữ liệu và trọng số](https://github.com/Base27-CVNSS/JEPA/raw/refs/heads/main/docs/Climate9704-v1.0.zip)
+
+Giải nén kho và mở `docs/index.html` bằng trình duyệt để dùng ngoại tuyến. Giữ nguyên các tệp trong docs. Chọn mưa hoặc nhiệt độ, chọn vùng, xem sai số từng điểm và xuất CSV. Bấm **Tính lại và đối chiếu** để so sánh 112 chỉ số trên 1.941 điểm kiểm tra. Trình duyệt sử dụng dự đoán đã lưu. Xem [hướng dẫn huấn luyện lại](climate9704/README.md) để chạy từ dữ liệu tháng.
+
 ## Bộ chuẩn độc lập đã huấn luyện trên dữ liệu thật
 
 [Climate9704 v1.0](climate9704) gồm 9.704 ô PRISM, chuỗi 12 tháng năm 2022 và kiểm tra nhãn 2023 theo khối địa lý. [Kết quả theo 6 vùng](climate9704/metrics.csv) và [100 epoch](climate9704/history.csv) thuộc thí nghiệm khí hậu riêng. Các trọng số này không tương thích với năm mô hình ảnh vệ tinh của bài báo.

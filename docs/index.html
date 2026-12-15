@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate9704 · Tái lập kết quả JEPA</title>
+<meta name="description" content="Kiểm chứng mô hình khí hậu JEPA từ 1.941 vị trí kiểm tra trên lưới PRISM.">
+<link rel="stylesheet" href="style.css"><script src="data.js" defer></script><script src="app.js" defer></script></head>
+<body><header><div class="wrap bar">
+<a href="#top" class="brand"><svg width="38" height="36" viewBox="0 0 38 36" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M2 14 13 4l12 10 11-10M2 22l11-10 12 10 11-10M2 30l11-10 12 10 11-10"/></svg>Climate<span>9704</span></a>
+<nav><a href="#demo">Thực nghiệm</a><a href="#method">Phương pháp</a><a href="#discussion">Thảo luận</a></nav>
+<a class="code" href="https://github.com/Base27-CVNSS/JEPA/tree/main/climate9704">Mã nguồn</a>
+</div></header>
+<main id="top" class="wrap">
+<div class="intro"><div><div class="eyebrow">BASE27 &nbsp; / &nbsp; NGHIÊN CỨU KHÍ HẬU &nbsp; / &nbsp; V1.0</div>
+<h1>Tái lập kết quả JEPA</h1>
+<p>Kiểm tra ước lượng mưa và nhiệt độ năm 2023 tại 48 bang liền kề của Hoa Kỳ. Thí nghiệm độc lập sử dụng chuỗi khí hậu PRISM năm 2022.</p></div>
+<a class="download" href="Climate9704-v1.0.zip" download>↓ &nbsp; Tải dữ liệu và trọng số <small>8,7 MB</small></a></div>
+<section class="board" id="demo">
+<div class="controls"><div class="switch" id="variables"><button data-v="ppt" aria-pressed="true">Lượng mưa</button><button data-v="tmean" aria-pressed="false">Nhiệt độ</button></div>
+<label>Vùng <select id="region"></select></label>
+<button id="csv" class="textbtn">Xuất CSV ↓</button></div>
+<div class="workspace">
+<div class="map">
+<div class="mapbar"><b id="mapname">Các điểm kiểm tra</b><select aria-label="Giá trị trên bản đồ" id="layer"><option value="1">JEPA ước lượng</option><option value="0">PRISM quan sát</option><option value="2">Năm trước</option><option value="3">Sai số JEPA</option></select></div>
+<div class="frame" id="frame"><svg id="geo" viewBox="5 -68 900 554" role="img" aria-label="Bản đồ các vị trí kiểm tra ở Hoa Kỳ"><path id="land"/><g id="nodes"></g></svg>
+<div class="zoom"><button id="plus" aria-label="Phóng to">+</button><button id="minus" aria-label="Thu nhỏ">−</button><button id="home" aria-label="Về toàn cảnh">↺</button></div>
+<div id="tip" hidden></div></div>
+<div class="legend"><span id="low"></span><i id="scale"></i><span id="high"></span><span id="unit"></span></div>
+</div>
+<div class="stats"><div class="eyebrow" id="count"></div>
+<h2 id="metricName">Hệ số xác định R²</h2>
+<div class="big"><strong id="r2"></strong><span id="delta"></span></div>
+<p class="sub">So với dùng lại giá trị năm 2022</p>
+<table><thead><tr><th>Chỉ số</th><th>JEPA + Ridge</th><th>Năm trước</th></tr></thead><tbody id="metrics"></tbody></table>
+<p id="explain"></p>
+<button class="run" id="check">↻ &nbsp; Tính lại và đối chiếu</button>
+<div class="sub" id="result" aria-live="polite">Tính trực tiếp từ từng cặp quan sát và ước lượng.</div>
+</div></div>
+<div class="caption">Chọn một điểm để xem số liệu. Dùng nút + hoặc − để thay đổi tỷ lệ và kéo để di chuyển. Màu sai số biểu thị ước lượng trừ quan sát. <span id="warning"></span></div>
+</section>
+<div class="pair">
+<section class="card"><div class="eyebrow">01 &nbsp; / &nbsp; KIỂM TRA THEO VÙNG</div><h2 id="regionTitle">R² theo vùng</h2><div id="regions"></div><p class="sub">Chọn tên vùng để lọc bản đồ. R² âm cho thấy mô hình có sai số bình phương lớn hơn cách dùng trung bình quan sát của vùng.</p></section>
+<section class="card"><div class="eyebrow">02 &nbsp; / &nbsp; HUẤN LUYỆN</div><h2>Sai số trên tập xác thực</h2><svg id="curve" viewBox="0 0 480 205" role="img" aria-label="Sai số xác thực trong 100 epoch"></svg>
+<label class="slider">Epoch <input type="range" min="1" max="100" value="84" id="epoch"><output id="epochVal"></output></label>
+<p class="sub">Chọn epoch 84 vì có lỗi dự đoán biểu diễn thấp nhất. Thanh trượt đọc nhật ký huấn luyện, bản đồ luôn dùng trọng số đã chọn.</p></section>
+</div>
+<section class="article" id="method"><div class="eyebrow">03 &nbsp; / &nbsp; QUY TRÌNH VÀ PHƯƠNG PHÁP</div><h2>Từ ô khí hậu đến phép kiểm tra</h2>
+<div class="steps"><section><b>01</b><h3>Chọn 9.704 tâm ô</h3><p>Lấy mẫu ngẫu nhiên không hoàn lại trên lưới PRISM khoảng 4 km, seed 42. Loại tâm nằm trong hồ theo Natural Earth. Mỗi vị trí có 12 tháng dữ liệu về mưa, nhiệt độ trung bình, cực tiểu, cực đại và điểm sương.</p></section>
+<section><b>02</b><h3>Tách 256 khối địa lý</h3><p>Gom theo ô 2° × 2°, chia bằng GroupKFold. Dùng 5.822 điểm để học, 1.941 để xác thực và 1.941 để kiểm tra. Các điểm cùng khối thuộc cùng một tập. Sáu vùng chỉ dùng để phân tích kết quả.</p></section>
+<section><b>03</b><h3>Học biểu diễn 64 chiều</h3><p>JEPA nhìn 7 tháng và dự đoán biểu diễn của 5 tháng bị che. Mạng đích cập nhật bằng trung bình trượt hàm mũ. Huấn luyện 100 epoch với AdamW, batch 64 và điều chuẩn VICReg.</p></section>
+<section><b>04</b><h3>Ước lượng và đối chiếu</h3><p>Lấy trung bình vector 12 tháng và khớp hai hồi quy Ridge với nhãn năm 2023 tại tập học. Chọn mức điều chuẩn theo tập xác thực, rồi đánh giá trên các khối kiểm tra với mốc dùng lại năm 2022.</p></section></div>
+<details><summary>Công thức và cách kiểm chứng trên máy cá nhân</summary>
+<p>Gọi y là quan sát PRISM, ŷ là ước lượng và e = ŷ − y. R² = 1 − Σe² / Σ(y − ȳ)². RMSE = √(Σe² / n) nhấn mạnh lỗi lớn. MAE là trung bình |e|. Độ lệch là trung bình e, dương nghĩa là ước lượng cao. Khi lọc vùng, ȳ được tính lại trên chính vùng đó.</p>
+<p>Trình duyệt tính lại các chỉ số từ dự đoán đã lưu, kiểm tra 2 biến × 7 phạm vi × 2 phương pháp × 4 chỉ số, sai số tuyệt đối tối đa cho phép 10⁻⁸. Để kiểm tra cả trọng số, tải ZIP ở đầu trang và giải nén. Chạy các lệnh trong thư mục mã climate9704 với Python 3.12, thay DATA bằng đường dẫn thư mục có SHA256SUMS.</p>
+<pre>python -m pip install -r requirements.txt
+python verify.py DATA
+python train.py DATA new_model --epochs 100
+python score.py DATA new_model new_results</pre>
+<p>Hai lệnh cuối huấn luyện và đánh giá lại trong thư mục mới. Kết quả có thể sai khác theo phần cứng và phiên bản thư viện.</p></details>
+</section>
+<section class="article" id="discussion"><div class="eyebrow">04 &nbsp; / &nbsp; ĐÁNH GIÁ VÀ THẢO LUẬN</div><h2>Khi nào mô hình đáng tin?</h2>
+<div class="columns"><div><h3>Điểm mạnh</h3><p>Kết quả trên toàn bộ tập kiểm tra tốt hơn mốc năm trước ở cả hai biến. Sai số tuyệt đối trung bình của lượng mưa giảm từ 157,19 xuống 113,30 mm. Với nhiệt độ, con số này giảm từ 0,903 xuống 0,345 °C.</p><p>Chia tập theo khối giúp hạn chế việc các điểm gần nhau xuất hiện ở cả tập học và kiểm tra. Tệp dự đoán từng điểm cho phép kiểm tra lại sai số ngoài các con số tổng hợp.</p></div>
+<div><h3>Giới hạn và ngoại lệ</h3><p>Hồi quy Ridge không ràng buộc đầu ra nên 23 trong 1.941 ước lượng mưa có giá trị âm. Lượng mưa thực không thể âm. Trang giữ nguyên dự đoán để kiểm chứng. Nghiên cứu tiếp theo cần thử hồi quy có ràng buộc không âm và đánh giá trên năm khác.</p><p>Tại vùng Đông Bắc, R² mưa là −0,174 trên 93 điểm, thấp hơn mốc −0,127. Số điểm ít và mức biến thiên giữa các điểm có thể ảnh hưởng đến R². Cần kiểm tra thêm nhiều năm trước khi kết luận nguyên nhân.</p><p>Vì mô hình dùng nhãn 2023 ở các nơi khác, kết quả đo khả năng ước lượng không gian hồi cứu. Chưa có bằng chứng về dự báo trước một năm hoặc hiệu quả tại Việt Nam.</p></div></div>
+<aside><h3>Phạm vi so với bài báo HydroJEPA</h3><p>Climate9704 là nghiên cứu độc lập dùng chuỗi khí hậu theo tháng. Rahman (2026) huấn luyện năm mô hình ảnh vệ tinh và so sánh với AlphaEarth. Dù cùng có 9.704 vị trí và vector 64 chiều, tọa độ, đầu vào và bài toán đánh giá khác nhau. Không thể dùng các R² trên trang này để xác nhận đã tái lập 100% bài báo.</p>
+<a href="https://doi.org/10.1016/j.rsase.2026.102136">Bài báo gốc</a> &nbsp; <a href="https://github.com/Base27-CVNSS/JEPA/blob/main/REPRODUCTION.md">Đối chiếu 176 giá trị công bố</a></aside>
+</section>
+<footer>PRISM Group, Oregon State University · <a href="https://prism.oregonstate.edu/">prism.oregonstate.edu</a> · Truy cập 15/12/2026<br>Ranh giới Natural Earth 1:10m · Phép chiếu Albers EPSG:5070 · <a href="https://github.com/Base27-CVNSS/JEPA">Base27-CVNSS / JEPA</a></footer>
+</main></body></html>
