@@ -20,6 +20,7 @@ jobs:
           node-version: "22"
       - run: python restore.py
       - run: python climate9704/sync.py
+      - run: python climate9704/audit_integrity.py
       - run: node climate9704/test_demo.cjs
       - name: Replay CPU inference on manual request
         if: github.event_name == 'workflow_dispatch'
